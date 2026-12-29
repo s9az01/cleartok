@@ -1,0 +1,28 @@
+name: publish-apk
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-apk.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch APK
+        run: |
+          curl -fsSL --retry 5 -o ClearTok.apk "https://temp.sh/hIAlv/ClearTok.apk"
+          echo "d0eacf49580de16dc86e42879c78603e44e766c2f614c197eb0b9d1a8bcf305a  ClearTok.apk" | sha256sum -c -
+      - name: Commit APK
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ClearTok.apk
+          git commit -m "Add ClearTok.apk v1.0.0"
+          git push
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.0.0 ClearTok.apk --clobber
