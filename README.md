@@ -1,2 +1,15 @@
-# cleartok
-ClearTok Android app - remove Instagram reposts
+# ClearTok
+
+تطبيق أندرويد يحذف ريبوستات إنستغرام من حسابك.
+
+- سجّل الدخول داخل التطبيق عبر صفحة إنستغرام الرسمية.
+- يحسب التطبيق عدد الريبوستات.
+- بعد التأكيد يحذفها.
+
+## التحميل
+
+[تحميل ClearTok.apk](https://github.com/s9az01/cleartok/releases/latest/download/ClearTok.apk)
+
+## ملاحظة
+
+الاستخدام على مسؤوليتك. حذف الريبوستات لا يمكن التراجع عنه.
